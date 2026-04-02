@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수집 — COLLECTION</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 기록 페이지 -->
+  <section id="section-collect">
+    <canvas id="c"></canvas>
+
+    <!-- 유리병 캔버스 -->
+    <canvas id="bottle-canvas"></canvas>
+
+    <div class="ui">
+      <div class="ui-left">
+        <div class="label-sm">수집 — COLLECTION</div>
+        <div class="label-sub">수집, 모으는 일에 대하여</div>
+      </div>
+
+      <div class="ui-right">
+        <div class="label-sm">수집된 기록 <span id="count">0</span></div>
+        <div class="label-sub" id="coords">x:— &nbsp;y:—</div>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="dot"></span>
+      <span id="status-text">기록 중</span>
+      <span id="time-display">00:00</span>
+    </div>
+
+    <!-- 병 안 아이템 카운터 -->
+    <div class="bottle-counter">
+      <span id="bottle-item-count">0</span>
+      <span class="bottle-counter-label">items collected</span>
+    </div>
+
+    <div class="btn-wrap" id="btn-wrap">
+      <button class="collect-btn" id="collect-btn">수집되기</button>
+    </div>
+  </section>
+
+  <!-- 오버레이 -->
+  <section id="section-overlay">
+    <div class="overlay-top">
+      <div class="overlay-top-ui">
+        <div class="ui-left">
+          <div class="label-sm">ARCHIVE</div>
+          <div class="label-sub">수집된 흔적의 형태</div>
+        </div>
+
+        <div class="ui-right">
+          <div class="label-sm">TOTAL <span id="count2">0</span></div>
+        </div>
+      </div>
+
+      <div class="overlay-msg">
+        <strong>기록이 저장되었습니다</strong>
+        <span id="overlay-stat">00:00 동안 0개의 좌표가 기록되었습니다</span>
+      </div>
+
+      <div class="overlay-actions">
+        <button class="overlay-btn" id="view-latest-btn">내 기록 확인하기</button>
+        <button class="overlay-btn" id="return-btn">다시 기록하기</button>
+      </div>
+
+      <div class="scroll-hint">
+        아래로 스크롤 ↓
+      </div>
+    </div>
+
+    <div class="archive-section">
+      <div class="archive-header">
+        <div class="archive-title">TRACE ARCHIVE</div>
+        <div class="archive-count">TOTAL <span id="total-count">0</span></div>
+      </div>
+
+      <div class="grid-wrap">
+        <div class="grid" id="grid"></div>
+        <div class="grid-fade"></div>
+      </div>
+
+      <div class="more-wrap">
+        <button class="more-btn" id="more-btn">MORE +</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 팝업 -->
+  <div id="popup">
+    <div class="popup-backdrop" id="popup-backdrop"></div>
+
+    <div class="popup-box">
+      <div class="popup-header">
+        <div class="popup-num" id="popup-num">RECORD — 001</div>
+        <button class="popup-close" id="popup-close">CLOSE</button>
+      </div>
+
+      <div class="popup-view-switch">
+        <button class="view-btn active" data-view="blob">BLOB</button>
+        <button class="view-btn" data-view="line">LINE</button>
+      </div>
+
+      <div class="popup-content">
+        <div class="popup-canvas-wrap">
+          <canvas id="popup-canvas"></canvas>
+        </div>
+
+        <aside class="popup-items-panel">
+          <div class="popup-items-header">
+            <div class="meta-label">모인 물건</div>
+            <div class="popup-items-count" id="popup-items-count">0종</div>
+          </div>
+          <div class="popup-items-list" id="popup-items-list"></div>
+        </aside>
+      </div>
+
+      <div class="popup-meta">
+        <div class="meta-item">
+          <div class="meta-label">ID</div>
+          <div class="meta-value" id="popup-id">001</div>
+        </div>
+
+        <div class="meta-item">
+          <div class="meta-label">DURATION</div>
+          <div class="meta-value" id="popup-duration">00:00</div>
+        </div>
+
+        <div class="meta-item">
+          <div class="meta-label">COORDS</div>
+          <div class="meta-value" id="popup-coords-count">0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
